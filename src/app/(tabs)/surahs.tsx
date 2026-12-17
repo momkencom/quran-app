@@ -43,7 +43,7 @@ export default function SurahsScreen() {
   return (
     <View style={styles.page}>
       <Text style={styles.title}>فهرس السور</Text>
-      <Text style={styles.subtitle}>تصفّح سور القرآن الكريم وابحث بالاسم أو الرقم.</Text>
+      <Text style={styles.subtitle}>تصفّح سور القرآن الكريم وابحث بالاسم أو الرقم.</Text>\n      <Link href="/search" style={styles.searchLink}>البحث في آيات القرآن ←</Link>
       <TextInput
         accessibilityLabel="البحث في السور"
         placeholder="ابحث عن سورة..."
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background, padding: spacing.lg, paddingTop: spacing.xl },
   title: { color: colors.text, fontSize: 26, fontWeight: "800", textAlign: "right" },
   subtitle: { color: colors.textMuted, fontSize: 13, textAlign: "right", marginTop: 6, marginBottom: spacing.md },
-  search: { backgroundColor: colors.surface, color: colors.text, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.md },
+  searchLink: { color: colors.primary, fontSize: 14, fontWeight: "700", textAlign: "right", marginBottom: spacing.md },\n  search: { backgroundColor: colors.surface, color: colors.text, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.md },
   list: { paddingBottom: spacing.xxl },
   row: { flexDirection: "row", alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.sm, color: colors.text },
   number: { color: colors.primary, fontWeight: "800", width: 34, textAlign: "center" },
