@@ -28,6 +28,10 @@
       "adaptiveIcon": {
         "backgroundColor": "#F5F1E8"
       }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
     }
   }
 }
