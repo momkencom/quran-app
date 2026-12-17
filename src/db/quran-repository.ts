@@ -77,3 +77,37 @@ export async function saveReadingProgress(
     pageNumber ?? null,
   );
 }
+
+export type BookmarkRecord = {
+  id: string;
+  surah_number: number;
+  ayah_number: number;
+  label: string | null;
+  created_at: string;
+};
+
+export async function listBookmarks(db: SQLiteDatabase): Promise<BookmarkRecord[]> {
+  return db.getAllAsync<BookmarkRecord>(
+    "SELECT id, surah_number, ayah_number, label, created_at FROM bookmarks ORDER BY created_at DESC",
+  );
+}
+
+export async function addBookmark(
+  db: SQLiteDatabase,
+  surahNumber: number,
+  ayahNumber: number,
+  label?: string,
+): Promise<void> {
+  const id = `${surahNumber}-${ayahNumber}`;
+  await db.runAsync(
+    "INSERT OR IGNORE INTO bookmarks (id, surah_number, ayah_number, label) VALUES (?, ?, ?, ?)",
+    id,
+    surahNumber,
+    ayahNumber,
+    label ?? null,
+  );
+}
+
+export async function removeBookmark(db: SQLiteDatabase, id: string): Promise<void> {
+  await db.runAsync("DELETE FROM bookmarks WHERE id = ?", id);
+}
