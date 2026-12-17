@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "المصحف الشريف",
+    "slug": "quran-app",
+    "scheme": "quranapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.momkencom.quran"
+    },
+    "android": {
+      "package": "com.momkencom.quran",
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F1E8"
+      }
+    }
+  }
+}
