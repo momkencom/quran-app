@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { addBookmark, getAyahs, getSurah, type AyahRecord, type SurahSummary } from "@/db/quran-repository";
+import { addBookmark, getAyahs, getSurah, saveReadingProgress, type AyahRecord, type SurahSummary } from "@/db/quran-repository";
 import { colors, radius, spacing } from "@/theme/tokens";
 
 export default function SurahReaderScreen() {
@@ -28,7 +28,7 @@ export default function SurahReaderScreen() {
         ]);
         if (active) {
           setSurah(surahData);
-          setAyahs(ayahData);
+          setAyahs(ayahData);\n          if (ayahData.length > 0) {\n            void saveReadingProgress(db, surahNumber, 1, ayahData[0].page_number ?? undefined);\n          }
         }
       } finally {
         if (active) setLoading(false);
