@@ -36,6 +36,28 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
       installed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       checksum_sha256 TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS surahs (
+      number INTEGER PRIMARY KEY CHECK (number BETWEEN 1 AND 114),
+      name_ar TEXT NOT NULL,
+      name_transliteration TEXT,
+      revelation_type TEXT,
+      ayah_count INTEGER NOT NULL CHECK (ayah_count > 0)
+    );
+
+    CREATE TABLE IF NOT EXISTS ayahs (
+      surah_number INTEGER NOT NULL REFERENCES surahs(number) ON DELETE CASCADE,
+      number INTEGER NOT NULL CHECK (number > 0),
+      text_uthmani TEXT NOT NULL,
+      juz_number INTEGER,
+      hizb_number INTEGER,
+      page_number INTEGER,
+      PRIMARY KEY (surah_number, number)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_ayahs_text ON ayahs(text_uthmani);
+    CREATE INDEX IF NOT EXISTS idx_ayahs_page ON ayahs(page_number);
+    CREATE INDEX IF NOT EXISTS idx_ayahs_juz ON ayahs(juz_number);
   `);
 }
 
