@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { getAyahs, getSurah, type AyahRecord, type SurahSummary } from "@/db/quran-repository";
+import { addBookmark, getAyahs, getSurah, type AyahRecord, type SurahSummary } from "@/db/quran-repository";
 import { colors, radius, spacing } from "@/theme/tokens";
 
 export default function SurahReaderScreen() {
@@ -58,7 +58,7 @@ export default function SurahReaderScreen() {
           {ayahs.map((ayah) => (
             <View key={ayah.number} style={styles.ayah}>
               <Text style={styles.ayahText}>{ayah.text_uthmani}</Text>
-              <Text style={styles.ayahNumber}>{ayah.number}</Text>
+              <View style={styles.ayahFooter}><Text style={styles.ayahNumber}>{ayah.number}</Text><Pressable accessibilityRole="button" onPress={() => void addBookmark(db, surahNumber, ayah.number, `${surah.name_ar} · الآية ${ayah.number}`)}><Text style={styles.bookmark}>حفظ علامة</Text></Pressable></View>
             </View>
           ))}
         </ScrollView>
@@ -74,7 +74,9 @@ const styles = StyleSheet.create({
   meta: { color: colors.textMuted, fontSize: 13, textAlign: "center", marginBottom: spacing.lg },
   ayah: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.sm },
   ayahText: { color: colors.text, fontSize: 23, lineHeight: 43, textAlign: "right" },
-  ayahNumber: { color: colors.primary, fontSize: 12, textAlign: "left", marginTop: spacing.sm },
+  ayahFooter: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: spacing.sm },
+  ayahNumber: { color: colors.primary, fontSize: 12, textAlign: "left" },
+  bookmark: { color: colors.primary, fontSize: 12, fontWeight: "700", padding: spacing.xs },
   empty: { marginTop: spacing.xl, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.xl, alignItems: "center" },
   message: { color: colors.text, textAlign: "center", fontSize: 15, lineHeight: 25 },
   hint: { color: colors.textMuted, textAlign: "center", fontSize: 12, lineHeight: 21, marginTop: spacing.md },
